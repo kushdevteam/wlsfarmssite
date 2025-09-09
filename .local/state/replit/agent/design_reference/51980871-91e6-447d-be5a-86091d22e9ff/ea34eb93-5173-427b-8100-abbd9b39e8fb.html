@@ -1,0 +1,369 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WLS FARMS - Coming Soon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    }
+                },
+                fontFamily: {
+                    retro: ["Impact", "Arial Black", "sans-serif"]
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(48 31% 94%); /* #F5F1E8 */
+            --foreground: hsl(120 26% 17%); /* #2D4A2B */
+            --primary: hsl(120 26% 17%); /* #2D4A2B */
+            --primary-foreground: hsl(48 31% 94%);
+            --secondary: hsl(30 42% 64%); /* #D4A574 */
+            --secondary-foreground: hsl(120 26% 17%);
+            --accent: hsl(30 42% 64%); /* #D4A574 */
+            --accent-foreground: hsl(120 26% 17%);
+            --destructive: hsl(356 69% 47%); /* #C4342D */
+            --destructive-foreground: hsl(48 31% 94%);
+            --radius: 0.5rem;
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .retro-text {
+            font-family: 'Alfa Slab One', cursive;
+            text-shadow: 
+                -3px -3px 0 hsl(120 26% 17%),
+                3px -3px 0 hsl(120 26% 17%),
+                -3px 3px 0 hsl(120 26% 17%),
+                3px 3px 0 hsl(120 26% 17%);
+        }
+
+        .retro-title {
+            font-family: 'Alfa Slab One', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--background);
+            text-shadow: 
+                -4px -4px 0 hsl(120 26% 17%),
+                4px -4px 0 hsl(120 26% 17%),
+                -4px 4px 0 hsl(120 26% 17%),
+                4px 4px 0 hsl(120 26% 17%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .countdown-block {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            border: 4px solid var(--primary);
+            border-radius: 16px;
+            box-shadow: 
+                0 8px 0 var(--primary),
+                0 12px 20px rgba(45, 74, 43, 0.3);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-block:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 12px 0 var(--primary),
+                0 16px 25px rgba(45, 74, 43, 0.4);
+        }
+
+        .countdown-number {
+            font-family: 'Alfa Slab One', cursive;
+            color: var(--background);
+            text-shadow: 
+                -2px -2px 0 var(--primary),
+                2px -2px 0 var(--primary),
+                -2px 2px 0 var(--primary),
+                2px 2px 0 var(--primary);
+            transition: all 0.5s ease;
+        }
+
+        .countdown-label {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo {
+            color: var(--background);
+            background: linear-gradient(45deg, var(--destructive), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .subtitle {
+            color: var(--primary);
+            font-family: 'Fredoka One', cursive;
+            text-shadow: 
+                -1px -1px 0 var(--background),
+                1px -1px 0 var(--background),
+                -1px 1px 0 var(--background),
+                1px 1px 0 var(--background);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes numberFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+
+        .number-flip {
+            animation: numberFlip 0.6s ease-in-out;
+        }
+
+        .retro-border {
+            border: 6px solid var(--primary);
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--background) 0%, rgba(245, 241, 232, 0.8) 100%);
+            box-shadow: 
+                inset 0 0 0 2px var(--accent),
+                0 8px 20px rgba(45, 74, 43, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .countdown-block {
+                border-width: 3px;
+                box-shadow: 
+                    0 6px 0 var(--primary),
+                    0 8px 15px rgba(45, 74, 43, 0.3);
+            }
+            
+            .countdown-block:hover {
+                box-shadow: 
+                    0 8px 0 var(--primary),
+                    0 12px 20px rgba(45, 74, 43, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- @COMPONENT: ComingSoonPage -->
+    <div class="w-full max-w-6xl mx-auto">
+        <!-- Main Content Container -->
+        <div class="retro-border p-8 md:p-12 text-center">
+            
+            <!-- Brand Header -->
+            <!-- @COMPONENT: BrandHeader -->
+            <div class="mb-8">
+                <h1 class="retro-title brand-logo mb-4" data-mock="true">
+                    WLS FARMS
+                </h1>
+                <p class="subtitle text-2xl md:text-3xl font-bold mb-2" data-mock="true">
+                    Something Big is Growing...
+                </p>
+                <div class="w-24 h-1 bg-destructive mx-auto rounded-full"></div>
+            </div>
+            <!-- @END_COMPONENT: BrandHeader -->
+
+            <!-- Countdown Timer -->
+            <!-- @COMPONENT: CountdownTimer [targetDate: string] -->
+            <div class="mb-8">
+                <h2 class="text-xl md:text-2xl font-bold mb-6 subtitle" data-mock="true">
+                    🌱 LAUNCHING SOON 🌱
+                </h2>
+                
+                <!-- @STATE: timeLeft: {days: number, hours: number, minutes: number, seconds: number} -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
+                    
+                    <!-- Days Block -->
+                    <div class="countdown-block p-4 md:p-6">
+                        <div class="countdown-number text-4xl md:text-6xl font-bold mb-2" id="days" data-bind="timeLeft.days">
+                            30
+                        </div>
+                        <div class="countdown-label text-sm md:text-base font-bold">
+                            DAYS
+                        </div>
+                    </div>
+                    
+                    <!-- Hours Block -->
+                    <div class="countdown-block p-4 md:p-6">
+                        <div class="countdown-number text-4xl md:text-6xl font-bold mb-2" id="hours" data-bind="timeLeft.hours">
+                            12
+                        </div>
+                        <div class="countdown-label text-sm md:text-base font-bold">
+                            HOURS
+                        </div>
+                    </div>
+                    
+                    <!-- Minutes Block -->
+                    <div class="countdown-block p-4 md:p-6">
+                        <div class="countdown-number text-4xl md:text-6xl font-bold mb-2" id="minutes" data-bind="timeLeft.minutes">
+                            45
+                        </div>
+                        <div class="countdown-label text-sm md:text-base font-bold">
+                            MINUTES
+                        </div>
+                    </div>
+                    
+                    <!-- Seconds Block -->
+                    <div class="countdown-block p-4 md:p-6">
+                        <div class="countdown-number text-4xl md:text-6xl font-bold mb-2" id="seconds" data-bind="timeLeft.seconds">
+                            23
+                        </div>
+                        <div class="countdown-label text-sm md:text-base font-bold">
+                            SECONDS
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: CountdownTimer -->
+
+            <!-- Call to Action -->
+            <!-- @COMPONENT: CTASection -->
+            <div class="space-y-4">
+                <p class="text-lg md:text-xl font-bold subtitle" data-mock="true">
+                    Get ready for the freshest experience! 🔥
+                </p>
+                <p class="text-base md:text-lg subtitle opacity-80" data-mock="true">
+                    Premium quality, authentic vibes, coming your way.
+                </p>
+                
+                <!-- Newsletter Signup -->
+                <div class="max-w-md mx-auto mt-6">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="email" 
+                            placeholder="Enter your email for updates"
+                            class="flex-1 px-4 py-3 rounded-lg border-3 border-primary bg-background text-primary font-bold placeholder:text-primary/60 focus:outline-none focus:ring-4 focus:ring-accent"
+                            data-implementation="Should validate email format and store in database"
+                        />
+                        <button 
+                            class="px-6 py-3 bg-destructive text-destructive-foreground font-bold rounded-lg border-3 border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 transform hover:scale-105"
+                            data-event="click:handleEmailSignup"
+                            data-implementation="Should validate and submit email to newsletter service"
+                        >
+                            NOTIFY ME
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: CTASection -->
+
+            <!-- Footer -->
+            <div class="mt-8 pt-6 border-t-3 border-primary">
+                <p class="text-sm subtitle opacity-60" data-mock="true">
+                    © 2024 WLS FARMS - Premium Quality Coming Soon
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ComingSoonPage -->
+
+    <script>
+        // TODO: Implement real countdown functionality with backend synchronization
+        (function() {
+            // Set target date (30 days from now for demo)
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 30);
+            targetDate.setHours(0, 0, 0, 0);
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const timeLeft = targetDate.getTime() - now;
+
+                if (timeLeft > 0) {
+                    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                    // Update DOM elements with animation
+                    updateCountdownBlock('days', days);
+                    updateCountdownBlock('hours', hours);
+                    updateCountdownBlock('minutes', minutes);
+                    updateCountdownBlock('seconds', seconds);
+                } else {
+                    // Countdown finished
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                }
+            }
+
+            function updateCountdownBlock(id, value) {
+                const element = document.getElementById(id);
+                const currentValue = element.textContent;
+                const newValue = value.toString().padStart(2, '0');
+                
+                if (currentValue !== newValue) {
+                    element.classList.add('number-flip');
+                    setTimeout(() => {
+                        element.textContent = newValue;
+                        element.classList.remove('number-flip');
+                    }, 300);
+                }
+            }
+
+            // Initialize countdown
+            updateCountdown();
+            
+            // Update every second
+            setInterval(updateCountdown, 1000);
+
+            // Newsletter signup handler
+            const emailInput = document.querySelector('input[type="email"]');
+            const notifyButton = document.querySelector('button');
+            
+            notifyButton.addEventListener('click', function() {
+                const email = emailInput.value.trim();
+                if (email && email.includes('@')) {
+                    // TODO: Implement actual email signup functionality
+                    alert('Thanks for signing up! We\'ll notify you when WLS FARMS launches! 🌱');
+                    emailInput.value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+
+            // Enter key support for email input
+            emailInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    notifyButton.click();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
